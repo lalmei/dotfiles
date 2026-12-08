@@ -11,7 +11,10 @@ out="$dir/joinEventScript.scpt"
 /usr/bin/osacompile -o "$staging/joinEventScript.scpt" "$src"
 # Never replace a hook that isn't ours.
 if [ -e "$out" ] || [ -L "$out" ]; then
-  /usr/bin/osadecompile "$out" > "$staging/old" || exit 1
+  if ! /usr/bin/osadecompile "$out" > "$staging/old" 2>/dev/null; then
+    printf 'MeetingBar: kept existing Join hook at %s\n' "$out" >&2
+    exit 0
+  fi
   /usr/bin/osadecompile "$staging/joinEventScript.scpt" > "$staging/new"
   if ! cmp -s "$staging/old" "$staging/new"; then
     printf 'MeetingBar: kept existing Join hook at %s\n' "$out" >&2

@@ -11,5 +11,6 @@ on openBearings()
 	set homePath to POSIX path of (path to home folder)
 	set userApp to homePath & "Applications/Bearings.app"
 	set systemApp to "/Applications/Bearings.app"
-	do shell script "if test -d " & quoted form of userApp & "; then /usr/bin/open -a " & quoted form of userApp & "; elif test -d " & quoted form of systemApp & "; then /usr/bin/open -a " & quoted form of systemApp & "; else /usr/bin/open -b com.terreaux.bearings; fi"
+	set launchMatchingApp to "for app do; id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' \"$app/Contents/Info.plist\" 2>/dev/null) || continue; if [ \"$id\" = com.terreaux.bearings ] && /usr/bin/open -a \"$app\"; then exit 0; fi; done; /usr/bin/open -b com.terreaux.bearings"
+	do shell script "/bin/sh -c " & quoted form of launchMatchingApp & " bearings-join " & quoted form of userApp & " " & quoted form of systemApp
 end openBearings
