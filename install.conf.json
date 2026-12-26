@@ -54,6 +54,12 @@
     }
   ]},
   { "brewfile": { "file": "config/mac/Brewfile" } },
+  { "shell": [
+    {
+      "command": "sh config/meetingbar/install.sh",
+      "description": "Install the MeetingBar Join hook for Bearings"
+    }
+  ]},
 
   { "clean": [ "~/.config", "~"] }
 
